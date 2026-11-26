@@ -1,0 +1,35 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <title>
+        {% block title %}Библиотека{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+    <header>
+        <h2>
+            <a href="{% url 'catalog:book_list' %}">
+                Моя библиотека
+            </a>
+        </h2>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2026 Моя библиотека</p>
+    </footer>
+
+</body>
+</html>
